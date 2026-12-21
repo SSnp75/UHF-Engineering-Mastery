@@ -1,10 +1,11 @@
-// Renders the UHF Engineering roadmap from ROADMAP (roadmap-data.js).
+// Renders the UHF Engineering roadmap from ROADMAP (roadmap-data.js) and TOPIC_DETAILS (js/details/*.js).
 // Routes use the URL hash: #/ , #/level/1 ... #/level/6, #/chapters, #/chapter/56, #/audit, #/resources.
 (function () {
   "use strict";
 
   const view = document.getElementById("view");
   const nav = document.getElementById("nav");
+  const details = window.TOPIC_DETAILS || {};
 
   // Create an element. Text is set with textContent, never innerHTML.
   function h(tag, attrs, children) {
@@ -20,6 +21,10 @@
       el.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
     });
     return el;
+  }
+
+  function externalLink(url, label) {
+    return h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, [label]);
   }
 
   function levelText(range) {
@@ -61,6 +66,17 @@
     ]);
   }
 
+  // Search URLs are built from the topic text, so every subtopic has working links without a hand-made URL.
+  function wikipediaSearch(term) {
+    return "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(term);
+  }
+  function ieeeSearch(term) {
+    return "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=" + encodeURIComponent(term);
+  }
+  function bookSearch(title) {
+    return "https://www.google.com/search?tbm=bks&q=" + encodeURIComponent(title);
+  }
+
   function renderHome() {
     const rows = ROADMAP.levelOverview.map(function (row) {
       return [h("a", { href: "#/level/" + row.level }, ["Level " + row.level]), row.expertise, row.focus];
@@ -73,7 +89,7 @@
         "A six-level curriculum for ultra-high-frequency (UHF, 300 MHz to 3 GHz) engineering: electromagnetic theory, RFIC design, antennas and propagation, wireless protocols, RF control interfaces, measurement science, and system-level verification."
       ]),
       h("p", null, [
-        "This site lists " + counts + " chapters (56–135) with their subtopics. Chapters 1–55 are not in the site yet."
+        "This site lists " + counts + " chapters (56–135) with their subtopics, descriptions, and reading materials. Chapters 1–55 are not in the site yet."
       ]),
       h("h2", null, ["Mastery level overview"]),
       table(["Level", "Expertise", "Focus"], rows),
@@ -113,16 +129,22 @@
     if (chapters.length === 0) {
       nodes.push(h("p", null, ["No chapters in 56–135 are assigned to this level."]));
     } else {
-      nodes.push(table(["No.", "Chapter", "Levels", "Priority"], chapters.map(function (c) {
-        return [
-          String(c.no),
-          h("a", { href: "#/chapter/" + c.no }, [c.title]),
-          levelText(c.levels),
-          priorityBadge(c.priority)
-        ];
-      })));
+      nodes.push(chapterTable(chapters));
     }
     return nodes;
+  }
+
+  function chapterTable(list) {
+    return table(["No.", "Chapter", "Summary", "Levels", "Priority"], list.map(function (c) {
+      const d = details[c.no];
+      return [
+        String(c.no),
+        h("a", { href: "#/chapter/" + c.no }, [c.title]),
+        d ? d.desc : "—",
+        levelText(c.levels),
+        priorityBadge(c.priority)
+      ];
+    }));
   }
 
   function renderChapters() {
@@ -140,14 +162,7 @@
     tracks.forEach(function (track) {
       const list = ROADMAP.chapters.filter(function (c) { return c.track === track; });
       nodes.push(h("h2", null, [track + " (" + list.length + ")"]));
-      nodes.push(table(["No.", "Chapter", "Levels", "Priority"], list.map(function (c) {
-        return [
-          String(c.no),
-          h("a", { href: "#/chapter/" + c.no }, [c.title]),
-          levelText(c.levels),
-          priorityBadge(c.priority)
-        ];
-      })));
+      nodes.push(chapterTable(list));
     });
     return nodes;
   }
@@ -158,6 +173,7 @@
     const index = ROADMAP.chapters.indexOf(chapter);
     const prev = ROADMAP.chapters[index - 1];
     const next = ROADMAP.chapters[index + 1];
+    const detail = details[no];
 
     const nodes = [
       crumb([{ label: "Chapters", hash: "#/chapters" }, { label: "Chapter " + chapter.no }]),
@@ -167,12 +183,33 @@
       ])
     ];
 
+    if (detail) nodes.push(h("p", { class: "lead" }, [detail.desc]));
     if (chapter.note) nodes.push(h("p", { class: "note" }, [chapter.note]));
 
+    const descriptionsOk = detail && detail.items && detail.items.length === chapter.items.length;
+    if (detail && !descriptionsOk) {
+      nodes.push(h("p", { class: "note" }, ["Subtopic descriptions for this chapter do not match its subtopic list yet."]));
+    }
+
     nodes.push(h("h2", null, ["Study topics"]));
-    nodes.push(h("div", { class: "card" }, [
-      h("ul", { class: "topics" }, chapter.items.map(function (item) { return h("li", null, [item]); }))
-    ]));
+    nodes.push(h("p", { class: "meta" }, ["Each topic links to a Wikipedia search and an IEEE Xplore search for that topic."]));
+    nodes.push(h("ol", { class: "topic-list" }, chapter.items.map(function (item, i) {
+      const children = [h("strong", null, [item])];
+      if (descriptionsOk) children.push(h("p", { class: "topic-desc" }, [detail.items[i]]));
+      children.push(h("p", { class: "topic-links" }, [
+        externalLink(wikipediaSearch(item), "Wikipedia"),
+        " · ",
+        externalLink(ieeeSearch(item), "IEEE Xplore")
+      ]));
+      return h("li", null, children);
+    })));
+
+    if (detail && detail.reading && detail.reading.length) {
+      nodes.push(h("h2", null, ["Reading materials"]));
+      nodes.push(h("ul", null, detail.reading.map(function (r) {
+        return h("li", null, [externalLink(r.u || bookSearch(r.t), r.t)]);
+      })));
+    }
 
     nodes.push(h("h2", null, ["Mastery evidence"]));
     nodes.push(h("p", null, ["Complete this chapter only when each requirement has evidence:"]));
@@ -199,7 +236,7 @@
   function renderResources() {
     const refs = ROADMAP.references.map(function (r) {
       return [
-        h("a", { href: r.url, target: "_blank", rel: "noopener noreferrer" }, [r.name]),
+        externalLink(r.url, r.name),
         r.use,
         r.chapters
       ];
