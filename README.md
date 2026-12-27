@@ -1,11 +1,11 @@
-# UHF Engineering: Complete Mastery Roadmap
+﻿# UHF Engineering: Complete Mastery Roadmap
 
 A static website for a six-level UHF engineering curriculum. It covers electromagnetic theory, RFIC and semiconductor design, RF control interfaces, wireless protocols, propagation, antennas, RF safety, verification, and research topics.
 
 ## Status
 
-- Chapters 56–135 are in `js/roadmap-data.js` (80 chapters).
-- Chapters 1–55 are not in this repository yet. Add them to `ROADMAP.chapters` with the same shape. The level pages for Levels 1 and 2 say so until they are added.
+- Chapters 1–135 are in the site. Chapters 1–55 are a drafted curriculum (js/chapters-01-55.js, js/details/01-55.js) written without the original 55-chapter list. Replace them if you have that list.
+- Chapters 56–135 are in js/roadmap-data.js with descriptions, reading lists, and search links in js/details/*.js.
 
 ## Structure
 
@@ -37,3 +37,4 @@ A major chapter is complete when it shows evidence for all six requirements: the
 ## Notes
 
 This is a study guide. Verify design values against datasheets, simulation, and measurement. The reference links point to publisher home pages. Check current standard revisions before relying on them.
+

@@ -1,4 +1,4 @@
-// UHF Engineering: Complete Mastery Roadmap.
+﻿// UHF Engineering: Complete Mastery Roadmap.
 // Chapters 56-135 (the expansion from 55 to 135 major chapters).
 // Chapters 1-55 are not in this file yet. Add them to ROADMAP.chapters with the same shape.
 // Content is plain data. app.js renders it.
@@ -23,8 +23,8 @@ const ROADMAP = {
   ],
 
   levels: [
-    { level: 1, name: "Foundations", objective: "Build the electrical, mathematical, and electromagnetic foundations.", goal: "Analyze UHF impedance, power, waveforms, and basic electromagnetic behavior.", chapterNote: "The Level 1 material is in chapters 1-55, which are not yet in this site." },
-    { level: 2, name: "Transmission Lines and Passive Circuits", objective: "Master transmission lines, matching, passive components, and antennas.", goal: "Design and characterize matching networks, transmission lines, and passive UHF circuits.", chapterNote: "The Level 2 material is in chapters 1-55, which are not yet in this site." },
+    { level: 1, name: "Foundations", objective: "Build the electrical, mathematical, and electromagnetic foundations.", goal: "Analyze UHF impedance, power, waveforms, and basic electromagnetic behavior.", chapterNote: "Chapters 1–13 are a draft and can be replaced with the original list." },
+    { level: 2, name: "Transmission Lines and Passive Circuits", objective: "Master transmission lines, matching, passive components, and antennas.", goal: "Design and characterize matching networks, transmission lines, and passive UHF circuits.", chapterNote: "Chapters 14–30 are a draft and can be replaced with the original list." },
     { level: 3, name: "Active UHF Circuitry", objective: "Design active UHF circuits: oscillators, PLLs, amplifiers, and mixers.", goal: "Build and measure amplifiers, mixers, and synthesizers within a UHF receiver or transmitter." },
     { level: 4, name: "Wireless Systems", objective: "Apply propagation, modulation, antennas, protocols, and testing to complete wireless links.", goal: "Predict link performance and verify a wireless system against its standard." },
     { level: 5, name: "RFICs, Packaging, and Production", objective: "Design RFICs and MMICs, control them through digital interfaces, and take them to production.", goal: "Take an RF chip from schematic through layout, test, reliability, and production calibration." },
@@ -138,6 +138,7 @@ const ROADMAP = {
 
   // Track names group chapters on the chapter list page.
   chapters: [
+    ...CHAPTERS_1_55,
     // ---- Chapters 56-85 (source plan 1) ----
     { no: 56, title: "Advanced UHF Propagation Modeling", levels: [4, 6], track: "Propagation and Channels", priority: "Critical", items: [
       "Three-dimensional electromagnetic propagation", "Deterministic propagation models", "Statistical propagation models", "Urban propagation", "Suburban propagation", "Rural propagation", "Indoor propagation", "Building penetration models", "Material-dependent attenuation", "Vegetation attenuation", "Ground reflection", "Terrain diffraction", "Multiple-edge diffraction", "Multipath fading", "Ray tracing", "Geometry-based stochastic channels", "Time-varying propagation models", "Spatial channel correlation", "Propagation uncertainty", "Measurement-based model validation"] },
@@ -332,3 +333,4 @@ const ROADMAP = {
       "Bayesian optimization", "Multi-objective optimization", "Robust circuit optimization", "Statistical design-space exploration", "Automated RF design-space exploration", "Simulation-to-measurement correlation", "Reproducible research methodologies"] }
   ]
 };
+

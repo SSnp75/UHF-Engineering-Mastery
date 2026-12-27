@@ -1,4 +1,4 @@
-// Renders the UHF Engineering roadmap from ROADMAP (roadmap-data.js) and TOPIC_DETAILS (js/details/*.js).
+﻿// Renders the UHF Engineering roadmap from ROADMAP (roadmap-data.js) and TOPIC_DETAILS (js/details/*.js).
 // Routes use the URL hash: #/ , #/level/1 ... #/level/6, #/chapters, #/chapter/56, #/audit, #/resources.
 (function () {
   "use strict";
@@ -89,7 +89,7 @@
         "A six-level curriculum for ultra-high-frequency (UHF, 300 MHz to 3 GHz) engineering: electromagnetic theory, RFIC design, antennas and propagation, wireless protocols, RF control interfaces, measurement science, and system-level verification."
       ]),
       h("p", null, [
-        "This site lists " + counts + " chapters (56–135) with their subtopics, descriptions, and reading materials. Chapters 1–55 are not in the site yet."
+        "This site lists " + counts + " chapters (1–135) with their subtopics, descriptions, and reading materials. Chapters 1–55 are a draft; see the note on those chapters."
       ]),
       h("h2", null, ["Mastery level overview"]),
       table(["Level", "Expertise", "Focus"], rows),
@@ -127,7 +127,7 @@
 
     nodes.push(h("h2", null, ["Chapters at this level (" + chapters.length + ")"]));
     if (chapters.length === 0) {
-      nodes.push(h("p", null, ["No chapters in 56–135 are assigned to this level."]));
+      nodes.push(h("p", null, ["No chapters are assigned to this level."]));
     } else {
       nodes.push(chapterTable(chapters));
     }
@@ -155,8 +155,8 @@
 
     const nodes = [
       crumb([{ label: "Chapters" }]),
-      h("h1", null, ["Chapters 56–135"]),
-      h("p", { class: "lead" }, ["The expansion from 55 to 135 major chapters, grouped by track. Chapters 1–55 are not in this site yet."])
+      h("h1", null, ["Chapters 1–135"]),
+      h("p", { class: "lead" }, ["All 135 major chapters, grouped by track. Chapters 1–55 are a draft and can be replaced with the original list."])
     ];
 
     tracks.forEach(function (track) {
@@ -288,7 +288,7 @@
     ROADMAP.levels.forEach(function (l) {
       links.push({ label: "Level " + l.level + ": " + l.name, hash: "#/level/" + l.level, key: "level-" + l.level });
     });
-    links.push({ label: "Chapters 56–135", hash: "#/chapters", key: "chapters" });
+    links.push({ label: "Chapters 1–135", hash: "#/chapters", key: "chapters" });
     links.push({ label: "Completeness audit", hash: "#/audit", key: "audit" });
     links.push({ label: "Resources", hash: "#/resources", key: "resources" });
 
@@ -326,3 +326,4 @@
   window.addEventListener("hashchange", route);
   route();
 })();
+
