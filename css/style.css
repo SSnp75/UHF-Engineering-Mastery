@@ -130,6 +130,25 @@ th { background: #eef3f9; font-weight: 600; }
 .badge-medium { background: var(--medium); }
 .badge-specialized { background: var(--specialized); }
 
+pre.eq {
+  background: #f1f5fa;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+details.practice {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+}
+details.practice summary { cursor: pointer; font-weight: 600; }
+details.practice p { margin: 0.5rem 0 0; }
+
 .topic-list { padding-left: 1.4rem; }
 .topic-list li { margin-bottom: 0.9rem; }
 .topic-desc { margin: 0.2rem 0; color: var(--text); }

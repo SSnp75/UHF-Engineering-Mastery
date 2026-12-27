@@ -167,6 +167,33 @@
     return nodes;
   }
 
+  // Lesson content: intro, sections, a worked example, and practice questions with answers.
+  function renderLesson(lesson) {
+    const out = [h("h2", null, ["Lesson"]), h("p", null, [lesson.intro])];
+    lesson.sections.forEach(function (s) {
+      out.push(h("h3", null, [s.h]));
+      s.p.forEach(function (text) { out.push(h("p", null, [text])); });
+      if (s.eq) out.push(h("pre", { class: "eq" }, [s.eq]));
+    });
+    if (lesson.example) {
+      out.push(h("h3", null, ["Worked example"]));
+      out.push(h("div", { class: "card" }, [
+        h("p", null, [lesson.example.q]),
+        h("p", null, [h("strong", null, ["Answer: "]), lesson.example.a])
+      ]));
+    }
+    if (lesson.practice && lesson.practice.length) {
+      out.push(h("h3", null, ["Practice (answers hidden)"]));
+      lesson.practice.forEach(function (p) {
+        out.push(h("details", { class: "practice" }, [
+          h("summary", null, [p.q]),
+          h("p", null, [h("strong", null, ["Answer: "]), p.a])
+        ]));
+      });
+    }
+    return out;
+  }
+
   function renderChapter(no) {
     const chapter = chapterByNo(no);
     if (!chapter) return renderNotFound();
@@ -174,8 +201,9 @@
     const prev = ROADMAP.chapters[index - 1];
     const next = ROADMAP.chapters[index + 1];
     const detail = details[no];
+    const lessons = window.TOPIC_LESSONS || {};
 
-    const nodes = [
+    let nodes = [
       crumb([{ label: "Chapters", hash: "#/chapters" }, { label: "Chapter " + chapter.no }]),
       h("h1", null, ["Chapter " + chapter.no + ": " + chapter.title]),
       h("p", { class: "meta" }, [
@@ -184,6 +212,9 @@
     ];
 
     if (detail) nodes.push(h("p", { class: "lead" }, [detail.desc]));
+
+    const lesson = lessons[no];
+    if (lesson) nodes = nodes.concat(renderLesson(lesson));
     if (chapter.note) nodes.push(h("p", { class: "note" }, [chapter.note]));
 
     const descriptionsOk = detail && detail.items && detail.items.length === chapter.items.length;
